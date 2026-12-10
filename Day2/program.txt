@@ -1,0 +1,153 @@
+1)Terinary Operator
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        int c=sc.nextInt();
+        int big=(a>b)?(a>c?a:c):(b>c?b:c);
+        System.out.println(big);
+    }
+}
+
+2)If Statement
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        
+        if(n%3 == 0 ){
+            System.out.print("Hi");
+        }
+        if(n%5==0){
+            System.out.print("Hello");
+        }
+    }
+}
+output:
+15
+Hi Hello
+
+
+3)if ....else
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        
+        if((n/2)*2 ==n){   //if ((n&1)==1)
+            System.out.println("Even");
+        }
+      else{
+        System.out.println("Odd");
+      }
+    }
+}
+output:
+12
+even
+
+4)Nested If
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+      if (b!=0 && a%b==0) {
+            int q=a/b;
+            System.out.println("Divisible");
+            System.out.println("Quotient: " + q);
+            if (q%2==0) {
+                System.out.println("Even Quotient");
+            } else {
+                System.out.println("Odd Quotient");
+            }
+        } else {
+            System.out.println("Not Divisible");
+        }
+            
+        }
+    }
+output:
+25
+5
+Divisible
+Quotient: 5
+Odd Quotient
+
+
+5)Switch case
+
+Inside the break statement the compiler 
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n=2,sum=10;
+      switch(n){
+        case 13:
+          sum+=5;
+          case 2:
+          sum+=9;
+          case 24:
+          sum+=8;
+        default:
+          sum=sum-5;
+      }
+      System.out.println(sum);
+        }
+}
+
+Output:
+22
+
+6)while loop
+
+class Main {
+    public static void main(String[] args) {
+        int i=1;
+        while(i!=0)
+            i++;
+        System.out.println(i);
+    }
+}
+
+output:
+0
+
+
+7)Do...While
+
+class Main {
+    public static void main(String[] args) {
+        int i=0;
+        while(i<8){
+            do{
+               i++;
+                   if(i==3)
+                   break;
+                System.out.println(i);
+            }while(i<5);
+            
+    }
+}
+}
+output:
+1
+2
+4
+5
+6
+7
+8
+
+
+
