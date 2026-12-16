@@ -1,0 +1,203 @@
+1)Array:
+Lucky number
+Program:
+import java.util.Scanner;
+class Armstrong
+{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        int sum=0;
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int lucky=sc.nextInt();
+        for(int i=0;i<n;i++){
+            if(arr[i]%10==lucky)
+                sum=sum+arr[i];
+        }
+        System.out.println(sum);
+        }
+}
+output:
+5
+12
+32
+44
+52
+65
+2
+96
+
+2)import java.util.Scanner;
+class Armstrong
+{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        int sum=0;
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int lucky=sc.nextInt();
+        for(int i=0;i<n;i++){
+            int num=arr[i];
+            while(num>0){
+                if(num%10==lucky){
+                    sum=sum+arr[i];
+                    break;
+                }
+                num=num/10;
+            }
+        }
+        System.out.println(sum);
+}
+}
+output:
+4
+44
+24
+32
+14
+4
+82
+
+3)min max using array
+program:
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int min=arr[0];
+      int max=arr[0];
+      for(int i=0;i<n;i++){
+        if(arr[i]<min)
+        min=arr[i];
+        else if(arr[i]>max)
+        max=arr[i];    
+      }
+      System.out.println(min+" "+max+" ");
+    }
+}
+output:
+5
+1
+2
+3
+4
+5
+1 5 
+
+4)2nd Max
+program:
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int max=Integer.MIN_VALUE,mi=-1;
+      for(int i=0;i<n;i++){
+        if(max<arr[i]){
+          max=arr[i];
+          mi=i;
+        }
+      }
+      max=Integer.MIN_VALUE;
+      for(int i=0;i<n;i++){
+        if(max<arr[i] && i!=mi){
+          max=arr[i];
+        }
+      }
+      System.out.println(max);
+      }
+    }
+output:
+5
+1
+2
+3
+4
+5
+4
+prpgram:
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int max=arr[0],smax=arr[1];
+      if(max<smax){
+        max=arr[1];
+        smax=arr[0];
+      }
+      for(int i=2;i<n;i++){
+        if(max<arr[i]){
+          smax=max;
+          max=arr[i];
+        }
+        else if(smax<arr[i] && max>arr[i])
+        smax=arr[i];
+      }System.out.println(smax);
+    }
+}
+output:
+5
+-2
+-1
+-4
+-12
+-0
+-1
+
+5)k(th) number
+Program:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int k=sc.nextInt();
+        int arr2[]=new int[n];
+        int max=0,mi=0;
+        for(int i=0;i<k;i++){
+            max=Integer.MIN_VALUE;
+            mi=-1;
+            for(int j=0;j<n;j++){
+                if(arr2[j]==0 && max<arr[j] ){
+                    max=arr[j];
+                    mi=j;
+                }
+            }
+            arr2[mi]=1;
+System.out.println(Arrays.toString(arr2));
+        }
+        System.out.println(max);
+  }
+}
+output:
+5
+12 43 25 64 42
+4
+[0, 0, 0, 1, 0]
+[0, 1, 0, 1, 0]
+[0, 1, 0, 1, 1]
+[0, 1, 1, 1, 1]
+25
