@@ -1,0 +1,96 @@
+1)import java.util.*;
+
+class Main{
+  public static void main(String []args){
+    int a=5;
+    String s1="15";
+    Integer a2=new Integer(s1);
+    Integer a1=new Integer(a);
+    System.out.println(a2+" "+a1);
+  }
+}
+
+output:
+Note: Main.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+15 5
+-----------------------------------------------------------------------------------------------------------
+2)import java.util.*;
+
+class Main{
+  public static void main(String []args){
+    Integer a=10;
+    int a1=a.intValue();
+    System.out.println(a1);
+  }
+}
+output:
+10
+-----------------------------------------------------------------------------------------------------------------------
+3)class Main{
+  public static void main(String []args){
+    int a=100;
+    String s1=Integer.toString(a);
+    System.out.println(s1);
+  }
+}
+output:
+100
+Program:
+class Main{
+  public static void main(String []args){
+    double a=100.5;
+    String s1=Double.toString(a);
+    System.out.println(s1.getClass().getSimpleName());
+  }
+}
+output:
+String
+---------------------------------------------------------------------------------------------------------------------------
+4)class Main{
+  public static void main(String args[]){
+    int n=args.length;
+    int sum=0;
+    for(int i=0;i<n;i++)
+    sum=sum+Integer.parseInt(args[i]);
+    System.out.println(sum);
+  }
+}
+output:
+330
+------------------------------------------------------------------------------------------------------------------------
+5)class Main{
+  public static void main(String args[]){
+    String s1="123";
+    Integer i=Integer.valueOf(s1);
+    System.out.println(i);
+  }
+}
+output:
+123
+------------------------------------------------------------------------------------------------------------------
+6)import java.util.*;
+
+class Main{
+  public static void main(String [] args){
+    Scanner sc=new Scanner(System.in);
+    int n=sc.nextInt();
+    int arr[]=new int[n];
+    for(int i=0;i<n;i++){
+      arr[i]=sc.nextInt();
+    }
+      int key=sc.nextInt();
+      for(int i=0;i<n;i++){
+        if(key==arr[i]){
+          System.out.println("Found:"+(i+1));
+          System.exit(0);
+        }
+      }
+      System.out.println("Not Fount");
+  }
+}
+output:
+3
+1 2 3 
+2
+Found:2
