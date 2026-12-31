@@ -1,0 +1,268 @@
+1)Merge Sort:
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      int n=sc.nextInt();
+      int m=sc.nextInt();
+      int arr[]=new int[n];
+      int arr2[]=new int[m];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      for(int i=0;i<m;i++)
+      arr2[i]=sc.nextInt();
+      int mer[]=new int[n+m];
+      int i=0;
+      int j=0;
+      int k=0;
+      for(i=0;i<n+m;i++){
+        if(k<n && (j>=m||arr[k]<=arr2[j])){
+        mer[i]=arr[k];
+        k++; 
+        }
+        else{
+        mer[i]=arr2[j];
+        j++;
+        }
+      }
+      System.out.println(Arrays.toString(mer));
+    }
+}
+Output:
+
+5
+5
+2 5 7 9 10
+4 8 15 23 55
+OUTPUT
+[2, 4, 5, 7, 8, 9, 10, 15, 23, 55]
+----------------------------------------------------------------------------------------------------------------------
+2)Merge sort Full Code:
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int res[]=new int [n];
+      mergeSort(arr,res,0,n-1);
+      System.out.println(Arrays.toString(arr));
+    }
+    public static void mergeSort(int arr[],int res[],int low,int high){
+      if(high<=low)
+        return;
+      int mid=low+(high-low)/2;
+      mergeSort(arr,res,low,mid);
+      mergeSort(arr,res,mid+1,high);
+      merge(arr,res,low,mid,high);
+    }
+    public static void merge(int arr[],int res[],int low,int mid,int high){
+      int i=low,j=mid+1,k=low;
+      while(i<=mid && j<=high){
+        if(arr[i]<arr[j]){
+          res[k++]=arr[i++];
+        }else
+        res[k++]=arr[j++];
+      }
+      while(i<=mid)
+          res[k++]=arr[i++];
+          while(j<=high)
+          res[k++]=arr[j++];
+          for(int m=low;m<=high;m++)
+          arr[m]=res[m];
+    }
+}
+Output:
+
+8
+1 4 7 23 24 3 2 15
+OUTPUT
+[1, 2, 3, 4, 7, 15, 23, 24]
+--------------------------------------------------------------------------------------------------------------------------
+3)The National Examination Record Integration
+Difficulty: Intermediate
+Concepts: Merge Sort, divide and conquer, merging sorted arrays.
+Problem Statement
+A national examination authority managed by Dr. Fernandez collects examination scores from several regional evaluation centres.
+The scores received from different centres are combined into a single unsorted collection.
+Since the number of examination records is extremely large, the technical coordinator, Akshaya, decides to divide the collection into smaller groups.
+Each group is repeatedly divided until it contains only one examination record. The smaller groups are then combined in such a way that every newly formed group remains sorted.
+The examination authority also wants to determine how many merging operations are required to complete the entire arrangement.
+Every operation that combines two non-empty sorted groups must be counted as one merging operation.
+Input Format
+The first line contains an integer N representing the number of examination records.
+The second line contains N space-separated examination scores.
+Output Format
+The first line contains the examination scores in ascending order.
+The second line contains the total number of merging operations.
+Sample Input 1:
+6
+38 27 43 3 9 82
+Sample Output 1:
+3 9 27 38 43 82
+5
+Sample Input 2:
+5
+50 40 30 20 10
+Sample Output 2:
+10 20 30 40 50
+4
+Sample Input 3:
+4
+10 20 30 40
+Sample Output 3:
+10 20 30 40
+3
+Sample Input 4:
+7
+5 -3 8 0 -10 4 2
+Sample Output 4:
+-10 -3 0 2 4 5 8
+6
+Sample Input 5:
+1
+75
+Sample Output 5:
+75
+0
+Sample Input 6:
+6
+4 2 4 1 2 1
+Sample Output 6:
+1 1 2 2 4 4
+5
+Constraints
+1 ≤ N ≤ 10⁵
+−10⁹ ≤ arr[i] ≤ 10⁹
+Recursively divide the array into two non-empty parts until individual elements remain.
+Every merge operation must be performed, even if the groups are already ordered.
+Implement Merge Sort using recursion.
+Built-in sorting methods are not permitted.
+Expected time complexity: O(N log N).
+Expected auxiliary space complexity: O(N).
+
+Program:
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int res[]=new int [n];
+      mergeSort(arr,res,0,n-1);
+      System.out.println(Arrays.toString(arr));
+    }
+    public static void mergeSort(int arr[],int res[],int low,int high){
+      if(high<=low)
+        return;
+      int mid=low+(high-low)/2;
+      mergeSort(arr,res,low,mid);
+      mergeSort(arr,res,mid+1,high);
+      merge(arr,res,low,mid,high);
+    }
+    public static void merge(int arr[],int res[],int low,int mid,int high){
+      int i=low,j=mid+1,k=low;
+      while(i<=mid && j<=high){
+        if(arr[i]<arr[j]){
+          res[k++]=arr[i++];
+        }else
+        res[k++]=arr[j++];
+      }
+      while(i<=mid)
+          res[k++]=arr[i++];
+          while(j<=high)
+          res[k++]=arr[j++];
+          for(int m=low;m<=high;m++)
+          arr[m]=res[m];
+    }
+}
+
+-------------------------------------------------------------------------------------------------------------------
+4)Quick Sort the pivot value in first
+import java.util.Arrays;
+class Main
+{
+    static int partition(int[] arr, int low, int high) {
+    int pivot = arr[low];
+    int i = high+1;
+    for (int j = high; j >low; j--) {
+        if (arr[j] >= pivot) {
+            i--;
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    int temp = arr[low];
+    arr[low] = arr[i-1];
+    arr[i-1] = temp;
+    return i-1;
+}
+    public static void quicksort(int[] a, int start, int end)
+    {
+        if (start >= end) {
+            return;
+        }
+        int pivot = partition(a, start, end);
+        quicksort(a, start, pivot - 1);
+        quicksort(a, pivot + 1, end);
+    }
+    public static void main(String[] args)
+    {
+        int[] a = {30,42,35,37,19,7,16,9};
+        quicksort(a, 0, a.length - 1);
+        System.out.println(Arrays.toString(a));
+    }
+}
+output:
+[7, 9, 16, 19, 30, 35, 37, 42]
+-------------------------------------------------------------------------------------------------------------------------
+5)Quick Sort the pivot Value in last
+import java.util.Arrays;
+class QuickSort
+{
+    static int partition(int[] arr, int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    int temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}
+
+    public static void quicksort(int[] a, int start, int end)
+    {
+        if (start >= end) {
+            return;
+        }
+
+        int pivot = partition(a, start, end);
+        quicksort(a, start, pivot - 1);
+        quicksort(a, pivot + 1, end);
+    }
+    public static void main(String[] args)
+    {
+        int[] a = { 9, -3, 5, 2, 6, 8, -6, 1, 3 };
+        quicksort(a, 0, a.length - 1);
+        System.out.println(Arrays.toString(a));
+    }
+}
+Output:
+[7, 9, 16, 19, 30, 35, 37, 42]
+--------------------------------------------------------------------------------------------------------------------------
+6)
