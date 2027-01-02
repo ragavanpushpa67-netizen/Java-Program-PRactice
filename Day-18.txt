@@ -1,0 +1,315 @@
+1)Single Linked List:insertBegin
+import java.util.*;
+
+class Node{
+  int data;
+  Node next;
+  public Node(int d){
+    data=d;
+    next=null;
+  }
+}
+class SLL{
+    public static void main(String[] args){
+      Scanner sc=new Scanner(System.in);
+      Node head=null;
+      for(int i=0;i<5;i++){
+        int d=sc.nextInt();
+        head=insertBegin(head,d);
+      }
+      display(head);
+    }
+    public static Node insertBegin(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      nn.next=head;
+      head=nn;
+      return head;
+    }
+    public static void display(Node head){
+      Node temp=head;
+      while(temp!=null){
+        System.out.print(temp.data);
+        if(temp.next!=null)
+        System.out.print("-->");
+        temp=temp.next;
+      }
+    }
+}
+Output:
+1 2 3 4 5
+5-->4-->3-->2-->1
+---------------------------------------------------------------------------------------------------------------------
+2)Single Linked List:insertEnd
+import java.util.*;
+
+class Node{
+  int data;
+  Node next;
+  public Node(int d){
+    data=d;
+    next=null;
+  }
+}
+class SLL{
+    public static void main(String[] args){
+      Scanner sc=new Scanner(System.in);
+      Node head=null;
+      for(int i=0;i<5;i++){
+        int d=sc.nextInt();
+        head=insertBegin(head,d);
+      }
+      display(head);
+      int d=sc.nextInt();
+      head=insertEnd(head,d);
+      display(head);
+    }
+    public static Node insertBegin(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      nn.next=head;
+      head=nn;
+      return head;
+    }
+    public static void display(Node head){
+      Node temp=head;
+      while(temp!=null){
+        System.out.print(temp.data);
+        if(temp.next!=null)
+        System.out.print("-->");
+        temp=temp.next;
+      }
+    }
+    public static Node insertEnd(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      Node temp=head;
+      while(temp.next!=null)
+        temp=temp.next;
+        temp.next=nn;
+        return head;
+    }
+}
+output:
+10 20 30 40 50 
+50-->40-->30-->20-->10
+5
+50-->40-->30-->20-->10-->5
+----------------------------------------------------------------------------------------------------------------
+3)Single Linked List:insertMid:
+import java.util.*;
+
+class Node{
+  int data;
+  Node next;
+  public Node(int d){
+    data=d;
+    next=null;
+  }
+}
+class SLL{
+    public static void main(String[] args){
+      Scanner sc=new Scanner(System.in);
+      Node head=null;
+      for(int i=0;i<5;i++){
+        int d=sc.nextInt();
+        head=insertBegin(head,d);
+      }
+      display(head);
+      int d=sc.nextInt();
+      head=insertEnd(head,d);
+      display(head);
+      d=sc.nextInt();
+      int pos=sc.nextInt();
+      head=insertMid(head,d,pos);
+      display(head);
+    }
+    public static Node insertBegin(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      nn.next=head;
+      head=nn;
+      return head;
+    }
+    public static void display(Node head){
+      Node temp=head;
+      while(temp!=null){
+        System.out.print(temp.data);
+        if(temp.next!=null)
+        System.out.print("-->");
+        temp=temp.next;
+      }
+    }
+    public static Node insertEnd(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      Node temp=head;
+      while(temp.next!=null)
+        temp=temp.next;
+        temp.next=nn;
+        return head;
+    }
+    public static Node insertMid(Node head,int d,int pos){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      int count=0;
+      Node temp=head;
+      while(temp!=null){
+        count++;
+        temp=temp.next;
+      }
+        if(pos>count+1 || pos<1){
+        System.out.println("Impossible");
+        return head;
+        }
+      if(pos==1){
+        head=insertBegin(head,d);
+        return head;
+      }
+      if(pos==count+1){
+        head=insertEnd(head,d);
+        return head;
+      }
+      Node temp1=head;
+      for(int i=0;i<pos-2;i++)
+        temp1=temp1.next;
+        nn.next=temp1.next;
+        temp1.next=nn;
+        return head;
+    }
+}
+Output:
+1 2 3 4 5
+5-->4-->3-->2-->16
+5-->4-->3-->2-->1-->6
+25 4
+5-->4-->3-->25-->2-->1-->6
+------------------------------------------------------------------------------------------------------------------------
+4)Single Linked List: Delete First
+import java.util.*;
+
+class Node{
+  int data;
+  Node next;
+  public Node(int d){
+    data=d;
+    next=null;
+  }
+}
+class SLL{
+    public static void main(String[] args){
+      Scanner sc=new Scanner(System.in);
+      Node head=null;
+      for(int i=0;i<5;i++){
+        int d=sc.nextInt();
+        head=insertBegin(head,d);
+      }
+      display(head);
+      int d=sc.nextInt();
+      head=insertEnd(head,d);
+      display(head);
+      d=sc.nextInt();
+      int pos=sc.nextInt();
+      head=insertMid(head,d,pos);
+      display(head);
+      head=DeleteFirst(head);
+      display(head);
+    }
+    public static Node insertBegin(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      nn.next=head;
+      head=nn;
+      return head;
+    }
+    public static void display(Node head){
+      Node temp=head;
+      while(temp!=null){
+        System.out.print(temp.data);
+        if(temp.next!=null)
+        System.out.print("-->");
+        temp=temp.next;
+      }
+	System.out.println();
+    }
+    public static Node insertEnd(Node head,int d){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      Node temp=head;
+      while(temp.next!=null)
+        temp=temp.next;
+        temp.next=nn;
+        return head;
+    }
+    public static Node insertMid(Node head,int d,int pos){
+      Node nn=new Node(d);
+      if(head==null){
+        head=nn;
+        return head;
+      }
+      int count=1;
+      Node temp=head;
+      while(temp.next!=null){
+        count++;
+        temp=temp.next;
+      }
+        if(pos>count+1 || pos<1){
+        System.out.println("Impossible");
+        return head;
+        }
+      if(pos==1){
+        head=insertBegin(head,d);
+        return head;
+      }
+      if(pos==count+1){
+        head=insertEnd(head,d);
+        return head;
+      }
+      Node temp1=head;
+      for(int i=0;i<pos-2;i++)
+        temp1=temp1.next;
+        nn.next=temp1.next;
+        temp1.next=nn;
+        return head;
+    }
+    public static Node DeleteFirst(Node head){
+      if(head==null){
+        return null;
+      }
+      return head.next;
+    }
+}
+Output:
+1 2 3 4 5
+5-->4-->3-->2-->1
+6
+5-->4-->3-->2-->1-->67
+1
+7-->5-->4-->3-->2-->1-->6
+5-->4-->3-->2-->1-->6
+----------------------------------------------------------------------------------------------------------------------
+5)
